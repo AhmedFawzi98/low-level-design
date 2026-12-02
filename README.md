@@ -45,4 +45,4 @@ ProblemName/
 
 ## Problems
 
-- [Connect Four](./ConnectFour/) 
+- [Connect Four](./connect-four/) 
