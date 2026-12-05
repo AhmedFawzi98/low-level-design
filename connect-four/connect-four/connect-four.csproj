@@ -9,13 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="docs\verification.md" />
     <Compile Include="docs\design.md" />
     <Compile Include="docs\requirements.md" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="src\" />
   </ItemGroup>
 
 </Project>

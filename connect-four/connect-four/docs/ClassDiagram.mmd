@@ -1,0 +1,59 @@
+classDiagram
+    direction TB
+
+    class Game {
+        -board: Board
+        -player1: Player
+        -player2: Player
+        -currentPlayer: Player
+        -winner: Player?
+        -gameStatus: GameStatus
+
+        +Game(player1: Player, player2: Player)
+        +TryMakeMove(player: Player, col: int) bool
+        +Restart() void
+        +GetCurrentPlayer() Player
+        +GetGameStatus() GameStatus
+        +GetWinner() Player?
+    }
+
+    class Board {
+        -cells: DiscColor?[,]
+        -rows: int = 6
+        -cols: int = 7
+
+        +Board()
+        +TryPlaceDisc(disc: DiscColor, col: int, out row: int) bool
+        +IsWinningMove(row: int, col: int) bool
+        +IsFull() bool
+        +GetRows() int
+        +GetCols() int
+    }
+
+    class Player {
+        -color: DiscColor
+        -name: string
+
+        +Player(name: string, discColor: DiscColor)
+        +GetName() string
+        +GetColor() DiscColor
+    }
+
+    class DiscColor {
+        <<enumeration>>
+        Red
+        Yellow
+    }
+
+    class GameStatus {
+        <<enumeration>>
+        Running
+        Draw
+        Won
+    }
+
+    Game "1" *-- "1" Board
+    Game "0..*" o-- "2" Player
+    Game ..> GameStatus
+    Board ..> DiscColor
+    Player ..> DiscColor

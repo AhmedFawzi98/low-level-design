@@ -1,0 +1,33 @@
+flowchart TD
+    Start((Start)) --> Init["Initialize game<br/>Empty board, Player 1 starts<br/>Status = Running"]
+
+    Init --> Move["Player attempts a move"]
+
+    Move --> Turn{"Is it the player's turn?"}
+    Turn -- No --> Invalid
+    Turn -- Yes --> Running{"Is the game running?"}
+
+    Running -- No --> Invalid
+    Running -- Yes --> Column{"Is the column valid<br/>and not full?"}
+
+    Column -- No --> Invalid
+    Column -- Yes --> Place["Place disc in the lowest available row"]
+
+    Place --> Win{"Four connected discs?"}
+
+    Win -- Yes --> Won["Status = Won<br/>Winner = Current player"]
+    Win -- No --> Full{"Is the board full?"}
+
+    Full -- Yes --> Draw["Status = Draw"]
+    Full -- No --> Switch["Switch current player"]
+
+    Switch --> Move
+
+    Invalid["Reject move<br/>Return false without changing game state"] --> Move
+
+    Won --> GameOver["Game over"]
+    Draw --> GameOver
+
+    GameOver --> Restart{"Restart game?"}
+    Restart -- Yes --> Init
+    Restart -- No --> EndNode((End))
