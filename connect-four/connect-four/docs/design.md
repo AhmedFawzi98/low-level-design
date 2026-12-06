@@ -5,17 +5,12 @@
 1. Game (orchestrator)
 2. Board
 3. Player
-4. DiscColor (Red, Yellow)
-5. GameStatus (Running, Draw, Won)
 
 ### Relationships
 
 ```text
 Game   -> Board
 Game   -> 2x Player
-Game   -> GameStatus
-Board  -> DiscColor?[,]
-Player -> DiscColor
 ```
 
 ## Class Design
