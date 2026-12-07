@@ -1,0 +1,72 @@
+classDiagram
+    direction TB
+
+    class Locker {
+        -Compartment[] compartments
+        -Dictionary~string, AccessToken~ accessTokenByCode
+        -RandomCodeGenerator randomCodeGenerator
+        +Locker(Compartment[] compartments)
+        +TryDepositPackage(CompartmentSize size) Result
+        +TryPickup(string accessTokenCode) Result
+        +ClearCompartmentsWithExpiredTokens() void
+    }
+
+    class Compartment {
+        -int id
+        -CompartmentStatus status
+        -CompartmentSize size
+        +Compartment(int id, CompartmentSize size)
+        +GetStatus() CompartmentStatus
+        +GetSize() CompartmentSize
+        +IsAvailable() bool
+        +MarkAsAvailable() void
+        +MarkAsOccupied() void
+        +Open() void
+    }
+
+    class AccessToken {
+        -string code
+        -DateTime expiresAt
+        -Compartment compartment
+        +AccessToken(string code, Compartment compartment)
+        +GetCode() string
+        +IsExpired() bool
+        +GetCompartment() Compartment
+    }
+
+    class RandomCodeGenerator {
+        -int randomNumberExclusiveMax
+        +RandomCodeGenerator(int randomNumberExclusiveMax)
+        +GenerateCode() string
+    }
+
+    class CompartmentSize {
+        <<enumeration>>
+        Small
+        Medium
+        Large
+    }
+
+    class CompartmentStatus {
+        <<enumeration>>
+        Available
+        Occupied
+    }
+
+    class Result {
+        <<enumeration>>
+        Success
+        NoAvailableCompartment
+        TokenExpired
+        InvalidToken
+    }
+
+    Locker "1" o-- "0..*" Compartment : manages
+    Locker "1" *-- "0..*" AccessToken : owns
+    Locker "1" *-- "1" RandomCodeGenerator : owns
+    AccessToken "0..1" --> "1" Compartment : assigned to
+
+    Compartment --> CompartmentSize
+    Compartment --> CompartmentStatus
+    Locker ..> Result : returns
+    Locker ..> CompartmentSize : uses
