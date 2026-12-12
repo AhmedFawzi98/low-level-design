@@ -1,0 +1,51 @@
+classDiagram
+    class ElevatorController {
+        -Elevator[] _elevators
+        +ElevatorController(Elevator[] elevators)
+        +TryAssignRequest(int floor, RequestType type) bool
+        +Step() void
+    }
+
+    class Elevator {
+        -HashSet~Request~ _requests
+        -int _currentFloor
+        -Direction _currentDirection
+        +Elevator()
+        +TryAssignRequest(Request request) bool
+        +Step() void
+        +GetCurrentDirection() Direction
+        +GetCurrentFloor() int
+        +HasRequestsAtOrPastFloor(int floor) bool
+    }
+
+    class Request {
+        <<record>>
+        +int Floor
+        +RequestType Type
+        +Request(int Floor, RequestType Type)
+        +IsValid() bool
+    }
+
+    class RequestType {
+        <<enumeration>>
+        HallUp
+        HallDown
+        Cabin
+    }
+
+    class Direction {
+        <<enumeration>>
+        Up
+        Down
+        Idle
+    }
+
+    ElevatorController "1" o-- "1..*" Elevator : manages
+    Elevator "1" --> "0..*" Request : pending requests
+
+    ElevatorController ..> Request : creates
+    ElevatorController ..> RequestType
+    ElevatorController ..> Direction
+
+    Elevator --> Direction
+    Request --> RequestType
