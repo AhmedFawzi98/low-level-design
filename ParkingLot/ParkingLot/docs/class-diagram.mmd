@@ -1,0 +1,52 @@
+classDiagram
+    class ParkingLot {
+        -Dictionary~ParkingSpotType ConcurrentQueue ~ParkingSpot~  availableParkingSpots
+        -ConcurrentDictionary~string Ticket~ activeTickets
+        -decimal hourlyRate
+        +ParkingLot(IEnumerable~ParkingSpot~ parkingSpots, decimal hourlyRate)
+        +Enter(VehicleType vehicleType) Ticket
+        +Exit(string ticketId) decimal
+    }
+
+    class ParkingSpot {
+        -string id
+        -ParkingSpotType type
+        +ParkingSpot(string id, ParkingSpotType type)
+        +GetId() string
+        +GetSpotType() ParkingSpotType
+    }
+
+    class Ticket {
+        -string id
+        -ParkingSpot parkingSpot
+        -VehicleType vehicleType
+        -DateTime issuedAt
+        +Ticket(string id, ParkingSpot parkingSpot, VehicleType vehicleType)
+        +GetId() string
+        +GetParkingSpot() ParkingSpot
+        +GetVehicleType() VehicleType
+        +GetIssuedAt() DateTime
+    }
+
+    class VehicleType {
+        <<enumeration>>
+        Motorcycle
+        Compact
+        Large
+    }
+
+    class ParkingSpotType {
+        <<enumeration>>
+        Motorcycle
+        Compact
+        Large
+    }
+
+    ParkingLot "1" o-- "0..*" ParkingSpot : manages availability
+    ParkingLot "1" --> "0..*" Ticket : manages active tickets
+    Ticket "0..1" --> "1" ParkingSpot : assigned spot
+
+    ParkingSpot --> ParkingSpotType
+    Ticket --> VehicleType
+    ParkingLot ..> VehicleType
+    ParkingLot ..> ParkingSpotType
